@@ -1,0 +1,31 @@
+[Desktop Entry]
+Name=Fapybara
+GenericName=Web Browser
+GenericName[pt_BR]=Navegador Web
+Comment=Fast, private and secure web browser
+Comment[pt_BR]=Navegador web rápido, privado e seguro
+Exec=/usr/bin/fapybara %u
+Icon=fapybara
+Type=Application
+MimeType=application/json;application/pdf;application/rdf+xml;application/rss+xml;application/x-xpinstall;application/xhtml+xml;application/xml;audio/flac;audio/ogg;audio/webm;image/avif;image/gif;image/jpeg;image/png;image/svg+xml;image/webp;text/html;text/xml;video/ogg;video/webm;x-scheme-handler/chrome;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/mailto;
+StartupWMClass=fapybara
+Categories=Network;WebBrowser;
+StartupNotify=true
+Terminal=false
+X-MultipleArgs=false
+Actions=new-window;new-private-window;profilemanager;
+
+[Desktop Action new-window]
+Exec=/usr/bin/fapybara --new-window %u
+Name=New Window
+Name[pt_BR]=Nova janela
+
+[Desktop Action new-private-window]
+Exec=/usr/bin/fapybara --private-window %u
+Name=New Private Window
+Name[pt_BR]=Nova janela privativa
+
+[Desktop Action profilemanager]
+Exec=/usr/bin/fapybara --ProfileManager %u
+Name=Open Profile Manager
+Name[pt_BR]=Abrir gerenciador de perfis
