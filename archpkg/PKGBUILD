@@ -1,0 +1,78 @@
+# Maintainer: Armando <fapybara>
+pkgname=fapybara
+pkgver=164.0
+pkgrel=1
+pkgdesc="Fapybara Web Browser - Fast, private and secure web browser"
+arch=('x86_64')
+url="https://neuronal.ia.br"
+license=('MPL-2.0')
+depends=(
+  'gtk3'
+  'libxt'
+  'mime-types'
+  'dbus'
+  'nss'
+  'ttf-font'
+  'systemd-libs'
+  'alsa-lib'
+  'libvpx'
+  'libevent'
+  'ffmpeg'
+  'hicolor-icon-theme'
+)
+provides=('fapybara')
+conflicts=('fapybara-bin')
+options=('!strip' '!debug' '!emptydirs')
+PKGEXT='.pkg.tar.zst'
+
+source=(
+  "fapybara-${pkgver}.en-US.linux-x86_64.tar.xz"
+  "fapybara.desktop"
+  "fapybara.sh"
+)
+sha256sums=(
+  'SKIP'
+  'SKIP'
+  'SKIP'
+)
+
+package() {
+  install -d "${pkgdir}/opt/fapybara"
+  install -d "${pkgdir}/usr/bin"
+  install -d "${pkgdir}/usr/share/applications"
+
+  msg2 "Instalando Fapybara em /opt/fapybara..."
+  cp -a "${srcdir}/fapybara/." "${pkgdir}/opt/fapybara/"
+
+  # Instala o script wrapper em /usr/bin/fapybara
+  install -Dm755 "${srcdir}/fapybara.sh" "${pkgdir}/usr/bin/fapybara"
+
+  msg2 "Instalando ícones do sistema..."
+  local _icons_dir="${pkgdir}/opt/fapybara/browser/chrome/icons/default"
+  for _size in 16 32 48 64 128; do
+    if [[ -f "${_icons_dir}/default${_size}.png" ]]; then
+      install -Dm644 "${_icons_dir}/default${_size}.png" \
+        "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/fapybara.png"
+    fi
+  done
+
+  # Caso existam ícones extras no diretório de branding da compilação
+  local _branding_dir="${startdir}/../browser/branding/unofficial"
+  if [[ -d "${_branding_dir}" ]]; then
+    for _size in 22 24 256 512; do
+      if [[ -f "${_branding_dir}/default${_size}.png" ]]; then
+        install -Dm644 "${_branding_dir}/default${_size}.png" \
+          "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/fapybara.png"
+      fi
+    done
+  fi
+
+  # Políticas se existirem
+  if [[ -f "${pkgdir}/opt/fapybara/distribution/policies.json" ]]; then
+    chmod 644 "${pkgdir}/opt/fapybara/distribution/policies.json"
+  fi
+
+  # Atalho desktop do Fapybara
+  install -Dm644 "${srcdir}/fapybara.desktop" \
+    "${pkgdir}/usr/share/applications/fapybara.desktop"
+}

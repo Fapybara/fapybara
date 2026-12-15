@@ -1,0 +1,55 @@
+# Cross-compile configuration for Windows x86_64 (Fapybara)
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-x86_64-pc-windows-msvc
+mk_add_options MOZ_MAKE_FLAGS="-j2"
+mk_add_options MOZ_PARALLEL_BUILD=2
+export CARGO_BUILD_JOBS=1
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+ac_add_options --with-ccache=sccache
+ac_add_options --disable-lto
+ac_add_options --disable-cargo-incremental
+
+# Browser branding (Fapybara via unofficial)
+export MOZ_APP_BASENAME=Fapybara
+export MOZ_BRANDING_DIRECTORY=browser/branding/unofficial
+export MOZ_OFFICIAL_BRANDING_DIRECTORY=browser/branding/unofficial
+ac_add_options --with-branding=browser/branding/unofficial
+ac_add_options --with-distribution-id=app.fapybara
+ac_add_options --enable-application=browser
+
+# Cross-compile Windows MSVC settings
+export WINSYSROOT="$HOME/win-cross/vs2026"
+export WINE="$HOME/win-cross/wine/bin/wine"
+export WINEDEBUG=-all
+export MOZ_STUB_INSTALLER=1
+export CROSS_BUILD=1
+CROSS_COMPILE=1
+export WIN32_REDIST_DIR="$WINSYSROOT/VC/Redist/MSVC/14.51.36231/x64/Microsoft.VC145.CRT"
+export LIB="$HOME/.mozbuild/clang/lib/clang/22/lib/windows"
+export MOZ_WINDOWS_RS_DIR="$HOME/Projetos/fapybara-source/windows-0.62.2"
+
+ac_add_options --target=x86_64-pc-windows-msvc
+ac_add_options --enable-eme=widevine,wmfcdm
+ac_add_options --disable-debug
+ac_add_options --disable-tests
+ac_add_options --disable-geckodriver
+ac_add_options --disable-rust-tests
+ac_add_options --with-unsigned-addon-scopes=app,system
+
+mk_add_options MOZ_DATA_REPORTING=
+mk_add_options MOZ_SERVICES_HEALTHREPORT=
+mk_add_options MOZ_TELEMETRY_REPORTING=
+ac_add_options MOZ_DATA_REPORTING=
+ac_add_options MOZ_TELEMETRY_REPORTING=
+export MOZ_REQUIRE_SIGNING=
+mk_add_options MOZ_REQUIRE_SIGNING=
+
+ac_add_options --enable-update-channel=unofficial
+export ACCEPTED_MAR_CHANNEL_IDS=unofficial
+export MAR_CHANNEL_ID=unofficial
+mk_add_options ACCEPTED_MAR_CHANNEL_IDS=unofficial
+export MOZ_APPUPDATE_HOST="https://neuronal.ia.br/downloads/updates"
+ac_add_options --enable-bootstrap=-sccache
+export SCCACHE_CACHE_SIZE="15G"
+
+# Allow updates with unsigned/unverified .mar files
+ac_add_options --enable-unverified-updates
